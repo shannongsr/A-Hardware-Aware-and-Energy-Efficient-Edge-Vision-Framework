@@ -29,15 +29,15 @@ YOLO11-BCS introduces several key architectural improvements over the standard Y
 
 The **BIFA Module** (implemented as `Custom_module` in [block.py](ultralytics/nn/modules/block.py)) is integrated into the P4 and P5 stages of the backbone. It utilizes a multi-branch structure with depthwise convolutions to effectively capture multi-scale spatial information and cross-channel dependencies, significantly enhancing the model's feature extraction capabilities for complex agricultural scenarios.
 
-### 2. C2f with Conditional Identity Block (C2fCIB)
+### 2. Cross-stage partial network with compact inverted block (C2fCIB)
 
-In the detection head (P5/32 stage), we utilize the **C2fCIB** module (implemented in [block.py](ultralytics/nn/modules/block.py)). This module combines the efficiency of the C2f structure with **Conditional Identity Blocks (CIB)** and self-attention mechanisms, allowing the model to focus on the most informative regions while maintaining a lightweight profile.
+In the detection head (P5/32 stage), we utilize the **C2fCIB** module (implemented in [block.py](ultralytics/nn/modules/block.py)). This module combines the efficiency of the Cross-stage partial network (C2f) structure with **Compact Inverted Blocks (CIB)**, allowing the model to effectively focus on the most informative regions while maintaining a lightweight profile.
 
-### 3. Simplified Head (SRH)
+### 3. Simplified Regression Head (SRH)
 
-The **Simplified Head (SRH)** is a streamlined detection head specifically optimized for NPU deployment. It is implemented by directly modifying the `Detect` class in [head.py](ultralytics/nn/modules/head.py). 
+The **Simplified Regression Head (SRH)** is a streamlined detection head specifically optimized for NPU deployment. It is implemented by directly modifying the `Detect` class in [head.py](ultralytics/nn/modules/head.py). 
 
-The SRH removes the computationally expensive **DFL (Distribution Focal Loss) operator** and replaces standard convolutions in the classification branch with lightweight **Depthwise Separable Convolutions (DWConv)**. This significantly reduces the parameter count and computational complexity without sacrificing detection precision, ensuring high-speed inference on the Rockchip NPU platform.
+The SRH removes the computationally expensive **DFL (Distribution Focal Loss) operator** and replaces standard convolutions in the regression branch with lightweight **Depthwise Separable Convolutions (DWConv)**. This significantly reduces the parameter count and computational complexity without sacrificing detection precision, ensuring high-speed inference on the Rockchip NPU platform.
 
 ```python
 # Implementation of SRH in ultralytics/nn/modules/head.py
